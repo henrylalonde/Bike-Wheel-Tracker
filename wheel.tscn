@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://b4k4aojfcr68"]
+
+[ext_resource type="Texture2D" uid="uid://cyfxmx22odeoq" path="res://assets/svg/wheel.svg" id="1_8m8ww"]
+[ext_resource type="Script" uid="uid://djdu6r4u3f510" path="res://wheel.gd" id="1_e0ure"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e0ure"]
+radius = 512.0
+
+[node name="Wheel" type="RigidBody2D"]
+input_pickable = true
+script = ExtResource("1_e0ure")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_e0ure")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_8m8ww")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

@@ -1,0 +1,99 @@
+[gd_scene load_steps=8 format=3 uid="uid://bjcl3u0rccotf"]
+
+[ext_resource type="Script" uid="uid://ypp8db54ey5m" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b4k4aojfcr68" path="res://wheel.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dx1c10swvqn1h" path="res://graph.tscn" id="2_0xm2m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(64, 1182)
+
+[sub_resource type="Gradient" id="Gradient_ig7tw"]
+offsets = PackedFloat32Array(0.51555556, 1)
+colors = PackedColorArray(0.54, 0.54, 0.54, 1, 0.2, 0.2, 0.2, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0xm2m"]
+gradient = SubResource("Gradient_ig7tw")
+fill_from = Vector2(1, 1)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_h2yge"]
+font_size = 64
+
+[node name="Main" type="Node"]
+script = ExtResource("1_h2yge")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(3201, 1676)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+scale = Vector2(1, 18.484375)
+texture = SubResource("GradientTexture2D_0xm2m")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="StaticBody2D"]
+position = Vector2(0, -561)
+node_a = NodePath("..")
+node_b = NodePath("Wheel")
+
+[node name="Wheel" parent="StaticBody2D/PinJoint2D" instance=ExtResource("1_ig7tw")]
+inertia = 1.0
+angular_damp_mode = 1
+angular_damp = 0.2
+
+[node name="RotationGraph" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(1178, 418)
+min_y = -3.2
+max_y = 3.2
+line_resolution = 400
+sample_interval = 0.017
+
+[node name="RotationLabel" type="Label" parent="RotationGraph"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.5
+offset_top = -325.0
+offset_right = 59.5
+offset_bottom = -302.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Wheel Rotation"
+label_settings = SubResource("LabelSettings_h2yge")
+metadata/_edit_use_anchors_ = true
+
+[node name="HallEffectGraph" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(1178, 1085)
+line_resolution = 400
+sample_interval = 0.017
+
+[node name="HallEffectLabel" type="Label" parent="HallEffectGraph"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.5
+offset_top = -325.0
+offset_right = 59.5
+offset_bottom = -302.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hall Effect Sensors"
+label_settings = SubResource("LabelSettings_h2yge")
+metadata/_edit_use_anchors_ = true
